@@ -26,6 +26,7 @@ jobs:
           gradle-version: 9.2.1
 
       - name: Build
+        working-directory: autosafeanchor
         run: gradle build --no-daemon
 
       - name: Upload jar
@@ -33,13 +34,14 @@ jobs:
         with:
           name: autosafeanchor-jar
           path: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
+            autosafeanchor/build/libs/*.jar
+            !autosafeanchor/build/libs/*-sources.jar
 
       - name: Publish release (on tag v*)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
+            autosafeanchor/build/libs/*.jar
+            !autosafeanchor/build/libs/*-sources.jar
+            
