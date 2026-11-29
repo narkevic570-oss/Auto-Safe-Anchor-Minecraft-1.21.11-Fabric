@@ -1,0 +1,10 @@
+{
+  "key.autosafeanchor.toggle": "Toggle Auto Safe Anchor",
+  "key.category.autosafeanchor.main": "Auto Safe Anchor",
+  "message.autosafeanchor.on": "Auto Safe Anchor: ON",
+  "message.autosafeanchor.off": "Auto Safe Anchor: OFF",
+  "message.autosafeanchor.done": "Auto Safe Anchor: done",
+  "message.autosafeanchor.no_glowstone": "Auto Safe Anchor: no glowstone in hotbar",
+  "message.autosafeanchor.no_totem": "Auto Safe Anchor: no totem in hotbar",
+  "message.autosafeanchor.timeout": "Auto Safe Anchor: timeout, aborted"
+}

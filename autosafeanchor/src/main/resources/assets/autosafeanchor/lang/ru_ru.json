@@ -1,0 +1,10 @@
+{
+  "key.autosafeanchor.toggle": "Вкл/выкл Auto Safe Anchor",
+  "key.category.autosafeanchor.main": "Auto Safe Anchor",
+  "message.autosafeanchor.on": "Auto Safe Anchor: ВКЛ",
+  "message.autosafeanchor.off": "Auto Safe Anchor: ВЫКЛ",
+  "message.autosafeanchor.done": "Auto Safe Anchor: готово",
+  "message.autosafeanchor.no_glowstone": "Auto Safe Anchor: нет светокамня в хотбаре",
+  "message.autosafeanchor.no_totem": "Auto Safe Anchor: нет тотема в хотбаре",
+  "message.autosafeanchor.timeout": "Auto Safe Anchor: таймаут, отменено"
+}

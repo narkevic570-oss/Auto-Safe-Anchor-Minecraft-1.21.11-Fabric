@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "autosafeanchor",
+  "version": "${version}",
+  "name": "Auto Safe Anchor",
+  "description": "Client-side macro for Respawn Anchor fun with friends.",
+  "authors": ["you"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.autosafeanchor.AutoSafeAnchorClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
