@@ -1,5 +1,6 @@
 {
   "key.autosafeanchor.toggle": "Вкл/выкл Auto Safe Anchor",
+  "key.autosafeanchor.config": "Открыть настройки",
   "key.category.autosafeanchor.main": "Auto Safe Anchor",
   "message.autosafeanchor.on": "Auto Safe Anchor: ВКЛ",
   "message.autosafeanchor.off": "Auto Safe Anchor: ВЫКЛ",

@@ -1,5 +1,6 @@
 {
   "key.autosafeanchor.toggle": "Toggle Auto Safe Anchor",
+  "key.autosafeanchor.config": "Open settings",
   "key.category.autosafeanchor.main": "Auto Safe Anchor",
   "message.autosafeanchor.on": "Auto Safe Anchor: ON",
   "message.autosafeanchor.off": "Auto Safe Anchor: OFF",
