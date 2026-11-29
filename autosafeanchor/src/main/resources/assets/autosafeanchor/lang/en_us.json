@@ -7,5 +7,8 @@
   "message.autosafeanchor.done": "Auto Safe Anchor: done",
   "message.autosafeanchor.no_glowstone": "Auto Safe Anchor: no glowstone in hotbar",
   "message.autosafeanchor.no_totem": "Auto Safe Anchor: no totem in hotbar",
-  "message.autosafeanchor.timeout": "Auto Safe Anchor: timeout, aborted"
+  "message.autosafeanchor.timeout": "Auto Safe Anchor: timeout, aborted",
+  "key.autosafeanchor.totem": "Toggle Auto Totem",
+  "message.autosafeanchor.totem_on": "Auto Totem: ON",
+  "message.autosafeanchor.totem_off": "Auto Totem: OFF"
 }

@@ -1,6 +1,7 @@
 package com.example.autosafeanchor;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
@@ -38,7 +39,7 @@ import java.util.List;
  * светокамень -> один заряд -> камера на пустую клетку рядом с якорем -> светокамень туда
  * -> тотем в руку -> камера на ВИДИМУЮ точку якоря (луч не упирается в светокамень) -> ПКМ (взрыв).
  *
- * V — вкл/выкл, B — меню настроек.
+ * V — вкл/выкл якорь, G — вкл/выкл авто-тотем, B — меню настроек.
  */
 public class AutoSafeAnchorClient implements ClientModInitializer {
     public static final String MOD_ID = "autosafeanchor";
@@ -56,7 +57,6 @@ public class AutoSafeAnchorClient implements ClientModInitializer {
 
     private static KeyBinding toggleKey;
     private static KeyBinding configKey;
-    private static boolean enabled = false;
 
     private static Stage stage = Stage.IDLE;
     private static BlockPos anchorPos;
@@ -75,8 +75,11 @@ public class AutoSafeAnchorClient implements ClientModInitializer {
         configKey = KeyBindingHelper.registerKeyBinding(
                 new KeyBinding("key.autosafeanchor.config", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_B, category));
 
+        AutoTotem.register(category);
+        ClientLifecycleEvents.CLIENT_STOPPING.register(c -> AutoAnchorConfig.save());
+
         UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
-            if (world.isClient() && enabled && stage == Stage.IDLE && hand == Hand.MAIN_HAND
+            if (world.isClient() && AutoAnchorConfig.get().anchorEnabled && stage == Stage.IDLE && hand == Hand.MAIN_HAND
                     && world.getRegistryKey() != World.NETHER
                     && player.getStackInHand(hand).isOf(Items.RESPAWN_ANCHOR)) {
                 BlockPos clicked = hit.getBlockPos();
@@ -93,6 +96,10 @@ public class AutoSafeAnchorClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(AutoSafeAnchorClient::tick);
     }
 
+    public static boolean isRunning() {
+        return stage != Stage.IDLE;
+    }
+
     // ------------------------------------------------------------------ тик
 
     private static void tick(MinecraftClient client) {
@@ -100,10 +107,12 @@ public class AutoSafeAnchorClient implements ClientModInitializer {
         ClientWorld world = client.world;
 
         while (toggleKey.wasPressed()) {
-            enabled = !enabled;
+            AutoAnchorConfig cfg = AutoAnchorConfig.get();
+            cfg.anchorEnabled = !cfg.anchorEnabled;
+            AutoAnchorConfig.save();
             stage = Stage.IDLE;
             if (player != null) {
-                player.sendMessage(Text.translatable(enabled ? "message.autosafeanchor.on" : "message.autosafeanchor.off"), true);
+                player.sendMessage(Text.translatable(cfg.anchorEnabled ? "message.autosafeanchor.on" : "message.autosafeanchor.off"), true);
             }
         }
         while (configKey.wasPressed()) {

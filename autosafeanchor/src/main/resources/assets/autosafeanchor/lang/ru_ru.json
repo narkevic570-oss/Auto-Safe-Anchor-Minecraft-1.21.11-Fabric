@@ -7,5 +7,8 @@
   "message.autosafeanchor.done": "Auto Safe Anchor: готово",
   "message.autosafeanchor.no_glowstone": "Auto Safe Anchor: нет светокамня в хотбаре",
   "message.autosafeanchor.no_totem": "Auto Safe Anchor: нет тотема в хотбаре",
-  "message.autosafeanchor.timeout": "Auto Safe Anchor: таймаут, отменено"
+  "message.autosafeanchor.timeout": "Auto Safe Anchor: таймаут, отменено",
+  "key.autosafeanchor.totem": "Вкл/выкл авто-тотем",
+  "message.autosafeanchor.totem_on": "Авто-тотем: ВКЛ",
+  "message.autosafeanchor.totem_off": "Авто-тотем: ВЫКЛ"
 }
