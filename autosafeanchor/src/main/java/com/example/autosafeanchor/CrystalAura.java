@@ -288,7 +288,7 @@ public final class CrystalAura {
                     Box crystalBox = new Box(p.getX() - 0.5, p.getY() + 1.0, p.getZ() - 0.5,
                             p.getX() + 1.5, p.getY() + 3.0, p.getZ() + 1.5);
                     if (distanceToBox(eye, crystalBox) > ATTACK_REACH) continue; // иначе по кристаллу не ударить
-                    if (src.distanceTo(target.getPos()) > 11.5) continue;
+                    if (src.distanceTo(new Vec3d(target.getX(), target.getY(), target.getZ())) > 11.5) continue;
 
                     List<Box> extra = existing ? null : List.of(baseBox);
                     float targetExposure = ExplosionMath.exposure(world, target, src, null, extra);

@@ -55,8 +55,7 @@ public final class ShieldBreaker {
 
     /** Щит блокирует только удары спереди: как в ванили, смотрим на скалярное произведение по горизонтали. */
     private static boolean shieldFacesAttacker(PlayerEntity target, PlayerEntity attacker) {
-        Vec3d d = target.getPos().subtract(attacker.getPos());
-        d = new Vec3d(d.x, 0.0, d.z);
+        Vec3d d = new Vec3d(target.getX() - attacker.getX(), 0.0, target.getZ() - attacker.getZ());
         if (d.lengthSquared() < 1.0E-6) return true;
         return d.normalize().dotProduct(target.getRotationVec(1.0f)) < 0.0;
     }
