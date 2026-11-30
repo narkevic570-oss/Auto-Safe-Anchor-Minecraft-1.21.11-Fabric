@@ -10,5 +10,14 @@
   "message.autosafeanchor.timeout": "Auto Safe Anchor: timeout, aborted",
   "key.autosafeanchor.totem": "Toggle Auto Totem",
   "message.autosafeanchor.totem_on": "Auto Totem: ON",
-  "message.autosafeanchor.totem_off": "Auto Totem: OFF"
+  "message.autosafeanchor.totem_off": "Auto Totem: OFF",
+  "key.autosafeanchor.crystal": "Toggle Crystal combo",
+  "key.autosafeanchor.shield": "Toggle Shield break",
+  "message.autosafeanchor.crystal_on": "Crystal combo: ON",
+  "message.autosafeanchor.crystal_off": "Crystal combo: OFF",
+  "message.autosafeanchor.shield_on": "Shield break: ON",
+  "message.autosafeanchor.shield_off": "Shield break: OFF",
+  "message.autosafeanchor.no_crystal": "Crystal combo: no end crystal in hotbar",
+  "message.autosafeanchor.no_obsidian": "Crystal combo: no obsidian in hotbar",
+  "message.autosafeanchor.no_position": "Crystal combo: no suitable position"
 }

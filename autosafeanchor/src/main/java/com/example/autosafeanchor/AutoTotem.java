@@ -85,7 +85,7 @@ public final class AutoTotem {
 
         if (stage == Stage.IDLE) {
             if (client.currentScreen != null) return;
-            if (AutoSafeAnchorClient.isRunning()) return; // не мешаем макросу якоря
+            if (AutoSafeAnchorClient.isRunning() || CrystalAura.isRunning()) return; // не мешаем другим макросам
             if (offhandTotem) return;
             if (findTotemSlot(player) < 0) return;
             if (!cfg.totemAlways && !popArmed) return;

@@ -25,7 +25,6 @@ public class AutoAnchorConfig {
     private static AutoAnchorConfig instance = new AutoAnchorConfig();
 
     // ---------- общее ----------
-    /** Как показывать задержки в меню: true = тики, false = миллисекунды. */
     public boolean useTicks = false;
 
     // ---------- модуль «Якорь» ----------
@@ -34,29 +33,41 @@ public class AutoAnchorConfig {
     public int chargeDelayMs = 0;
     public int placeDelayMs = 0;
     public int explodeDelayMs = 0;
-    /** Максимальная скорость камеры, градусов за тик (180 = мгновенно). */
     public float rotateSpeed = 90.0f;
-    /** Плавность камеры 0..1. */
     public float smoothing = 0.4f;
-    /** Ждать подтверждения заряда от сервера. */
     public boolean waitChargeConfirm = false;
+    /** Сколько светокамней максимум ставить в качестве щита (каждый — только если снижает урон). */
+    public int glowstoneBlocks = 1;
+    /** Показывать над хотбаром расчётный урон до и после щита. */
+    public boolean showDamage = true;
 
     // ---------- модуль «Авто-тотем» ----------
     public boolean totemEnabled = false;
-    /** true = всегда держать тотем в левой руке, false = только после срабатывания тотема. */
     public boolean totemAlways = true;
-    /** Открывать инвентарь и наводить курсор (false = обмен без открытия окна). */
     public boolean totemOpenInventory = true;
-    /** Пауза между срабатыванием/пропажей тотема и началом действий. */
     public int totemReactDelayMs = 0;
-    /** Пауза после открытия инвентаря, до движения курсора. */
     public int totemOpenDelayMs = 0;
-    /** Пауза между наведением на тотем и нажатием F. */
     public int totemSwapDelayMs = 0;
-    /** Пауза между нажатием F и закрытием инвентаря. */
     public int totemCloseDelayMs = 0;
-    /** Скорость курсора в пикселях GUI за тик (400 = мгновенно). */
     public float cursorSpeed = 120.0f;
+
+    // ---------- модуль «Кристалл» ----------
+    public boolean crystalEnabled = false;
+    /** Максимальный допустимый урон себе, в сердцах. */
+    public float crystalMaxSelfDamage = 6.0f;
+    /** Минимальный расчётный урон цели, в сердцах (иначе комбо не запускается). */
+    public float crystalMinTargetDamage = 2.0f;
+    public float crystalRotateSpeed = 180.0f;
+    public int crystalPlaceDelayMs = 0;
+    public int crystalExplodeDelayMs = 0;
+    public int crystalCooldownMs = 300;
+    /** Радиус поиска позиции вокруг игрока, блоков. */
+    public int crystalRadius = 4;
+
+    // ---------- модуль «Слом щита» ----------
+    public boolean shieldBreakEnabled = false;
+    /** Через сколько вернуть прежний предмет после удара топором. */
+    public int shieldBreakRestoreMs = 100;
 
     public static AutoAnchorConfig get() {
         return instance;
@@ -66,12 +77,14 @@ public class AutoAnchorConfig {
         return Math.max(0, Math.round(ms / (float) MS_PER_TICK));
     }
 
-    /** Сброс настроек; включённость модулей не меняется. */
+    /** Сброс настроек; включённость модулей и единицы не меняются. */
     public static void resetToDefaults() {
         AutoAnchorConfig old = instance;
         instance = new AutoAnchorConfig();
         instance.anchorEnabled = old.anchorEnabled;
         instance.totemEnabled = old.totemEnabled;
+        instance.crystalEnabled = old.crystalEnabled;
+        instance.shieldBreakEnabled = old.shieldBreakEnabled;
         instance.useTicks = old.useTicks;
     }
 
@@ -84,9 +97,18 @@ public class AutoAnchorConfig {
         totemOpenDelayMs = clamp(totemOpenDelayMs, 0, 2000);
         totemSwapDelayMs = clamp(totemSwapDelayMs, 0, 2000);
         totemCloseDelayMs = clamp(totemCloseDelayMs, 0, 2000);
+        crystalPlaceDelayMs = clamp(crystalPlaceDelayMs, 0, 2000);
+        crystalExplodeDelayMs = clamp(crystalExplodeDelayMs, 0, 2000);
+        crystalCooldownMs = clamp(crystalCooldownMs, 0, 5000);
+        shieldBreakRestoreMs = clamp(shieldBreakRestoreMs, 0, 2000);
+        glowstoneBlocks = clamp(glowstoneBlocks, 1, 3);
+        crystalRadius = clamp(crystalRadius, 2, 6);
         rotateSpeed = Math.max(1.0f, Math.min(180.0f, rotateSpeed));
+        crystalRotateSpeed = Math.max(1.0f, Math.min(180.0f, crystalRotateSpeed));
         smoothing = Math.max(0.0f, Math.min(1.0f, smoothing));
         cursorSpeed = Math.max(5.0f, Math.min(400.0f, cursorSpeed));
+        crystalMaxSelfDamage = Math.max(0.0f, Math.min(40.0f, crystalMaxSelfDamage));
+        crystalMinTargetDamage = Math.max(0.0f, Math.min(40.0f, crystalMinTargetDamage));
     }
 
     private static int clamp(int v, int lo, int hi) {
@@ -115,7 +137,7 @@ public class AutoAnchorConfig {
             instance = new AutoAnchorConfig();
         }
         instance.sanitize();
-        save(); // сразу создаём файл, чтобы он был виден в папке config
+        save();
     }
 
     public static void save() {

@@ -10,5 +10,14 @@
   "message.autosafeanchor.timeout": "Auto Safe Anchor: таймаут, отменено",
   "key.autosafeanchor.totem": "Вкл/выкл авто-тотем",
   "message.autosafeanchor.totem_on": "Авто-тотем: ВКЛ",
-  "message.autosafeanchor.totem_off": "Авто-тотем: ВЫКЛ"
+  "message.autosafeanchor.totem_off": "Авто-тотем: ВЫКЛ",
+  "key.autosafeanchor.crystal": "Вкл/выкл кристалл-комбо",
+  "key.autosafeanchor.shield": "Вкл/выкл слом щита",
+  "message.autosafeanchor.crystal_on": "Кристалл-комбо: ВКЛ",
+  "message.autosafeanchor.crystal_off": "Кристалл-комбо: ВЫКЛ",
+  "message.autosafeanchor.shield_on": "Слом щита: ВКЛ",
+  "message.autosafeanchor.shield_off": "Слом щита: ВЫКЛ",
+  "message.autosafeanchor.no_crystal": "Кристалл-комбо: нет кристалла в хотбаре",
+  "message.autosafeanchor.no_obsidian": "Кристалл-комбо: нет обсидиана в хотбаре",
+  "message.autosafeanchor.no_position": "Кристалл-комбо: нет подходящей позиции"
 }
